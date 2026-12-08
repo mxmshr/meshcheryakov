@@ -2918,13 +2918,17 @@ float: none;
         z-index: 30;
         left: 50%;
         /* Над кнопкой: её отступ от низа, высота строки с полями и 8px */
-        bottom: calc(12px + 1.2 * var(--font-size-body) + 20px + 8px + env(safe-area-inset-bottom));
+        --guidefilters-bottom: calc(12px + 1.2 * var(--font-size-body) + 20px + 8px + env(safe-area-inset-bottom));
+        bottom: var(--guidefilters-bottom);
         width: max-content;
         min-width: 220px;
         max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - var(--guidefilters-bottom) - max(8px, env(safe-area-inset-top)));
+        overflow-y: auto;
         margin: 0;
         padding: 8px;
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
         gap: 0;
         border-radius: 16px;
@@ -2946,6 +2950,7 @@ float: none;
     }
     .guidefilters .guidefilter {
         display: flex;
+        flex-shrink: 0;
         align-items: baseline;
         gap: 12px;
         padding: 10px 14px;
@@ -2974,9 +2979,8 @@ float: none;
         background: currentColor;
         align-self: center;
     }
-    /* Подсказка к парковке не всплывает, а стоит мелким шрифтом под
-       словом «Парковка». Сетка: слева слово и подсказка под ним, справа
-       точка выбора по центру обеих строк */
+    /* На телефонах подсказка идёт второй строкой мелким шрифтом.
+       Точка выбора справа по центру обеих строк. */
     .guidefilters .guidefilter--tooltip {
         display: grid;
         grid-template-columns: 1fr auto;

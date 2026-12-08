@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://meshcheryakov.com/cafes-moscow.html">
-    <link rel="stylesheet" href="css/styles.css?v=9">
+    <link rel="stylesheet" href="css/styles.css?v=10">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -59,6 +59,7 @@
           </div>
           <div class="guidefilters" id="guidefilters" aria-label="Быстрые фильтры">
             <button class="guidefilter guidefilter--active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="guidefilter guidefilter--tooltip" type="button" data-filter="center" aria-pressed="false" aria-label="Центр" aria-describedby="guide-center-tooltip">Центр<span class="guidefilter__tooltip" id="guide-center-tooltip" role="tooltip">Внутри Садового кольца</span></button>
             <button class="guidefilter" type="button" data-filter="power" aria-pressed="false">Розетки</button>
             <button class="guidefilter" type="button" data-filter="wifi" aria-pressed="false">Вайфай</button>
             <button class="guidefilter" type="button" data-filter="quiet" aria-pressed="false">Тихо</button>
@@ -73,7 +74,7 @@
       </header>
         <section class="inner__text emerge" data-effect="slide" data-up="4em" data-duration="400">
           <ul class="guide">
-            <li class="guideli" data-tags="power wifi">
+            <li class="guideli" data-tags="power wifi center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDxAuXN~">Мама варит кофе на&nbsp;Покровке</a></div>
                   <div class="about_description">Все условия. Отдельная комната для&nbsp;работы. Желающих хватает, лучше приезжать до&nbsp;обеда.</div>
@@ -81,6 +82,17 @@
                 <div class="price">₽₽</div>
                 <div class="geo">
                   <span class="metrostop"><span class="dot-kaluzhskorizhskaya"></span><span class="dot-taganskokrasnopresnenskaya"></span><span class="metrostation">Китай-город</span></span><br>
+                </div>
+              </div>
+            </li>
+            <li class="guideli" data-tags="power wifi">
+              <div class="guidegrid">
+                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CTvyQY51">Зацепи кофе на&nbsp;ЗИЛе</a></div>
+                  <div class="about_description">Большой стол и&nbsp;семь столиков поменьше. Хороший вайфай, везде розетки. Новый большой район, новый парк. Рядом бассейн.</div>
+                </div>
+                <div class="price">₽₽</div>
+                <div class="geo">
+                  <span class="metrostop"><span class="dot-mcd"></span><span class="dot-troitskaya"></span><span class="metrostation">ЗИЛ</span></span>
                 </div>
               </div>
             </li>
@@ -96,7 +108,7 @@
                 <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
-            <li class="guideli" data-tags="power">
+            <li class="guideli" data-tags="power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MONg">Surf Coffee × Cave</a></div>
                   <div class="about_description">Два зала и&nbsp;летник. Четыре общих стола. В&nbsp;дальнем зале потише. Плохой вайфай.</div>
@@ -108,7 +120,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="cheap quiet power wifi">
+            <li class="guideli" data-tags="cheap quiet power wifi center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDG8JXP1">Школьник</a></div>
                   <div class="about_description">Нешумное место с&nbsp;высокими потолками. Много удобных маленьких столиков, если не&nbsp;сели — есть альтернативы рядом. Розетки в&nbsp;стенах не&nbsp;везде работают, включайтесь в&nbsp;удлинители.</div>
@@ -129,6 +141,18 @@
                 <div class="geo">
                   <span class="metrostop"><span class="dot-zamoskvoretskaya"></span><span class="dot-mcd"></span><span class="metrostation">Автозаводская</span></span>
                 </div>
+              </div>
+            </li>
+            <li class="guideli" data-tags="parking power">
+              <div class="guidegrid">
+                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CXDlzAzS">Сладно</a></div>
+                  <div class="about_description">Простое и&nbsp;аккуратное место. Нормкорный интерьер в&nbsp;жилом первом этаже. Розетки спрятаны под&nbsp;сидением. Цены — конь.</div>
+                </div>
+                <div class="price">₽₽₽</div>
+                <div class="geo">
+                  <span class="metrostop"><span class="dot-sokolnicheskaya"></span><span class="metrostation">Университет</span></span>
+                </div>
+                <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
             <li class="guideli" data-tags="cheap parking quiet power wifi">
@@ -170,18 +194,6 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="parking power">
-              <div class="guidegrid">
-                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDGgZ4zT">Новатор кофе у&nbsp;сквера Надежда</a></div>
-                  <div class="about_description">Простое и&nbsp;аккуратное место. Нормкорный интерьер в&nbsp;жилом первом этаже. Розетки спрятаны под&nbsp;сидением. Цены — конь.</div>
-                </div>
-                <div class="price">₽₽₽</div>
-                <div class="geo">
-                  <span class="metrostop"><span class="dot-sokolnicheskaya"></span><span class="metrostation">Университет</span></span>
-                </div>
-                <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
-              </div>
-            </li>
             <li class="guideli" data-tags="power wifi">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MCyF">Flip</a></div>
@@ -205,6 +217,18 @@
                   <span class="metrostop"><span class="dot-kaluzhskorizhskaya"></span><span class="metrostation">Шаболовская</span></span><br>
                   <span class="metrostop"><span class="dot-serpuhovskotimiryazevskaya"></span><span class="metrostation">Тульская</span></span>
                 </div>
+              </div>
+            </li>
+            <li class="guideli" data-tags="parking power">
+              <div class="guidegrid">
+                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CHxhY233">Surf Coffee × Science</a></div>
+                  <div class="about_description">Двухэтажный сёрф с&nbsp;красивой лестницей. Большой стол для&nbsp;работы и&nbsp;много маленьких, но&nbsp;всё равно иногда сразу не&nbsp;сесть. Бесплатная парковка на&nbsp;районе.</div>
+                </div>
+                <div class="price">₽₽</div>
+                <div class="geo">
+                  <span class="metrostop"><span class="dot-solncevskaya"></span><span class="metrostation">Ломоносовский пр.</span></span><br>
+                </div>
+                <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
             <li class="guideli" data-tags="cheap">
@@ -286,7 +310,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="power wifi">
+            <li class="guideli" data-tags="power wifi center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CTQZv0Y6">Зацепи кофе на&nbsp;Малом Кисловском</a></div>
                   <div class="about_description">Большой стол и&nbsp;несколько маленьких. Самый центр&nbsp;— обычно много людей. Вай-фай и&nbsp;розетки.</div>
@@ -294,17 +318,6 @@
                 <div class="price">₽₽</div>
                 <div class="geo">
                   <span class="metrostop"><span class="dot-arbatskopokrovskaya"></span><span class="dot-filevskaya"></span><span class="metrostation">Арбатская</span></span>
-                </div>
-              </div>
-            </li>
-            <li class="guideli" data-tags="power wifi">
-              <div class="guidegrid">
-                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CTvyQY51">Зацепи кофе на&nbsp;ЗИЛе</a></div>
-                  <div class="about_description">Большой стол и&nbsp;семь столиков поменьше. Хороший вайфай, везде розетки. Новый большой район, новый парк. Рядом бассейн.</div>
-                </div>
-                <div class="price">₽₽</div>
-                <div class="geo">
-                  <span class="metrostop"><span class="dot-mcd"></span><span class="dot-troitskaya"></span><span class="metrostation">ЗИЛ</span></span>
                 </div>
               </div>
             </li>
@@ -331,7 +344,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="quiet power">
+            <li class="guideli" data-tags="quiet power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MO4j">YCP</a></div>
                   <div class="about_description">Сливочно и&nbsp;просторно. Два больших стола с&nbsp;табуретами. Есть веранда. Нет вайфая. Розеток мало.</div>
@@ -346,7 +359,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="quiet power wifi">
+            <li class="guideli" data-tags="quiet power wifi center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDGdyU8n">Hyundai Motor Studio</a></div>
                   <div class="about_description">Коворкинг с&nbsp;кофейней Cosmic Latte на&nbsp;Новом Арбате. Много столов, но&nbsp;занимать их&nbsp;нужно с&nbsp;утра, иначе придётся сидеть на&nbsp;лестнице.</div>
@@ -368,7 +381,7 @@
                   <span class="metrostop"><span class="dot-kolcevaya"></span><span class="metrostation">Новослободская</span></span>
               </div>
             </li>
-            <li class="guideli" data-tags="power wifi">
+            <li class="guideli" data-tags="power wifi center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDG8MXY9">Skuratov на&nbsp;Патриарших</a></div>
                   <div class="about_description">Большой общий стол странной формы по&nbsp;центру, всегда можно присоседиться и&nbsp;отбить себе его кусок.</div>
@@ -392,7 +405,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="quiet power">
+            <li class="guideli" data-tags="quiet power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MOMp">Ни&nbsp;свет ни&nbsp;заря на&nbsp;Покровке</a></div>
                   <div class="about_description">Не&nbsp;сливочное место: кофе и&nbsp;кухня обычные, столы шаткие. Много посадочных в&nbsp;зале направо. Ходят коты.</div>
@@ -413,18 +426,6 @@
                 <div class="geo">
                   <span class="metrostop"><span class="dot-mcd"></span><span class="dot-troitskaya"></span><span class="metrostation">ЗИЛ</span></span>
                 </div>
-              </div>
-            </li>
-            <li class="guideli" data-tags="parking power">
-              <div class="guidegrid">
-                <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CHxhY233">Surf Coffee × Science</a></div>
-                  <div class="about_description">Двухэтажный сёрф с&nbsp;красивой лестницей. Большой стол для&nbsp;работы и&nbsp;много маленьких, но&nbsp;всё равно иногда сразу не&nbsp;сесть. Бесплатная парковка на&nbsp;районе.</div>
-                </div>
-                <div class="price">₽₽</div>
-                <div class="geo">
-                  <span class="metrostop"><span class="dot-solncevskaya"></span><span class="metrostation">Ломоносовский пр.</span></span><br>
-                </div>
-                <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
             <li class="guideli" data-tags="parking power">
@@ -450,7 +451,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="power">
+            <li class="guideli" data-tags="power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CLsyq6jG">Skuratov на&nbsp;Таганской</a></div>
                   <div class="about_description">Два зала, 10 маленьких столиков близко друг к&nbsp;другу. Иногда не&nbsp;сесть.</div>
@@ -461,7 +462,7 @@
                     <span class="metrostop"><span class="dot-kalininskaya"></span><span class="metrostation">Марксистская</span></span>                </div>
               </div>
             </li>
-            <li class="guideli" data-tags="cheap power">
+            <li class="guideli" data-tags="cheap power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CTQBnVIa">R5/7s1 by right coffee</a></div>
                   <div class="about_description">В&nbsp;подвале, поэтому часто мало людей и&nbsp;невысокие цены. Розетки под&nbsp;металлическим столом. Нет&nbsp;вай-фая.</div>
@@ -485,7 +486,7 @@
                 <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
-            <li class="guideli">
+            <li class="guideli" data-tags="center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MG~t">Фудкорт Цветного</a></div>
                   <div class="about_description">Хорошо по&nbsp;будням в&nbsp;рабочие часы. Разные варианты присесть, разная еда, хороший Wi-Fi. Девушки с&nbsp;модными пакетами. Розеток мало. Шумно.</div>
@@ -502,7 +503,7 @@
 
 
 
-            <li class="guideli" data-tags="power">
+            <li class="guideli" data-tags="power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CHD4rVm6">SIP</a></div>
                   <div class="about_description">Крепкое место с&nbsp;вкусной едой в&nbsp;самом центре. Длинный стол вдоль окна (может быть солнце), за&nbsp;который обычно можно пристроиться.</div>
@@ -583,7 +584,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli">
+            <li class="guideli" data-tags="center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDG8VAmd">ABC Coffee Roasters на&nbsp;Большой Никитской</a></div>
                   <div class="about_description">Проходное и&nbsp;тесное место в&nbsp;светлой эстетике. Есть стойка вдоль кухни, которая обычно свободна.</div>
@@ -605,7 +606,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="power">
+            <li class="guideli" data-tags="power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDGduLzJ">LISObon</a></div>
                   <div class="about_description">Место без&nbsp;какой-то эстетики. Два этажа с&nbsp;небольшими столиками, на&nbsp;втором раскиданы удлинители.</div>
@@ -696,7 +697,7 @@
                 <div class="parking"><div class="tooltip-text">Можно<br>на&nbsp;машине</div></div>
               </div>
             </li>
-            <li class="guideli" data-tags="quiet power">
+            <li class="guideli" data-tags="quiet power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDC1MGlz">Fine</a></div>
                   <div class="about_description">Спокойное место с&nbsp;бабушкиными стульями в&nbsp;самом центре. Иногда пусто, иногда не&nbsp;сесть. Нет&nbsp;вайфая.</div>
@@ -708,7 +709,7 @@
                 </div>
               </div>
             </li>
-            <li class="guideli" data-tags="quiet power">
+            <li class="guideli" data-tags="quiet power center">
               <div class="guidegrid">
                 <div class="about"><div class="about-title"><a href="https://yandex.ru/maps/-/CDGduQ5C">Делюсь душой</a></div>
                   <div class="about_description">Нежное место. Вроде много посадочных, но&nbsp;мало розеток и&nbsp;может мешать солнце. Плохой вайфай.</div>
