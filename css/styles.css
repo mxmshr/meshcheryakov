@@ -2232,7 +2232,7 @@ float: none;
   display: inline-block;
   width: 4px;
   height: 4px;
-  margin: 0 12px 12px 12px;
+  margin: 0 10px 12px;
   border-radius: 50%;
   background-color: var(--color-text-primary);
   transform: translateY(2px);
@@ -2789,6 +2789,10 @@ float: none;
     {
         margin-top: 0;
         margin-bottom: 0;
+    }
+    .guide__header .guideseparator
+    {
+        transform: none;
     }
     .guide__header .crol
     {
@@ -3707,8 +3711,8 @@ float: none;
         margin-bottom: 32px;
     }
     .guideseparator {
-        margin-right: 16px;
-        margin-left: 16px;
+        margin-right: 14px;
+        margin-left: 14px;
     }
     .crol {
         margin: var(--space-s) 0 0 0;
@@ -3998,7 +4002,7 @@ float: none;
         gap: 24px 40px;
     }
     .inner--guide__title {
-        --guide-meta-gap: 26px;
+        --guide-meta-gap: 24px;
     }
     .content
     {
@@ -4143,7 +4147,7 @@ float: none;
         gap: 32px 52px;
     }
     .inner--guide__title {
-        --guide-meta-gap: 30px;
+        --guide-meta-gap: 28px;
     }
     .content
     {
