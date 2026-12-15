@@ -107,7 +107,7 @@
 
 :root {
     --color-text-primary: #111111;
-    --color-text-muted: #999b9f;
+    --color-text-muted: #979a9a;
     --color-bg-primary: #FFFFFF;
     --color-bg-muted: #f0f3f2;
     --color-border-muted: rgba(0, 0, 0, 0.25);
@@ -542,14 +542,16 @@ float: none;
         position: static;
     }
 }
-.year {
-    font-size: var(--font-size-year);
-    margin-bottom: calc((16px + 0.2vw)/2);
-}
-/* Подпись под годами размером названий проектов на всех ширинах.
-   Селектор с .sideblock перебивает общее правило .sideblock span */
+.year,
 .sideblock .sideblock__absolute span {
-    font-size: var(--font-size-body);
+    font-size: var(--font-size-year);
+    line-height: 1.35;
+}
+.year {
+    margin-bottom: 2px;
+}
+.sideblock .sideblock__absolute span {
+    color: var(--color-text-muted);
 }
 .sideblock span, .guide {
     font-size: calc(0.191vw + 15px);
@@ -576,7 +578,7 @@ float: none;
     color: var(--color-text-primary);
 }
 .work__descr a {
-    color: var(--color-text-primary);
+    color: inherit;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-underline-position: from-font;
@@ -591,6 +593,7 @@ float: none;
 @media (hover: hover)
 {
     .work__descr a:hover {
+        color: var(--color-text-primary);
         text-decoration-color: var(--color-text-primary);
         -webkit-transition: 0s ease-in-out;
                 transition: 0s ease-in-out;
@@ -2238,7 +2241,7 @@ float: none;
   transform: translateY(2px);
 }
 .inner--guide {
-  --guide-list-gap: 36px;
+  --guide-list-gap: 38px;
 }
 .guidefilters {
   display: flex;
@@ -2308,12 +2311,10 @@ float: none;
     {
         margin-bottom: 24px;
     }
-    /* Год крупнее, описание под ним на 2px ближе, чем на широких
-       экранах. Селектор длиннее общих правил .year */
-    .sideblock .sideblock__descr .year
+    .sideblock .sideblock__descr .year,
+    .sideblock .sideblock__absolute span
     {
         font-size: calc(var(--font-size-year) * 1.2);
-        margin-bottom: calc((16px + 0.2vw) / 2 - 2px);
     }
     /* Абзацы о себе внизу главной размером годов, чтобы не сливаться
        с названиями проектов над ними */
@@ -2738,7 +2739,7 @@ float: none;
     }
     .guide__header .inner--guide__title
     {
-        margin-bottom: 32px;
+        margin-bottom: 36px;
     }
     .guide__header .guidefilters
     {
@@ -3503,10 +3504,6 @@ float: none;
     {
         padding: 0.25em 0.5em 0.25em 0.4em;
     }
-    .year {
-      font-size: var(--font-size-year);
-      margin-bottom: calc(8px + 0.2vw);
-    }
     .sideblock_left .sideblock__descr
     {
         grid-column: 1/3!important;
@@ -3654,7 +3651,7 @@ float: none;
     .guidefilters {
         gap: 6px;
         margin-top: calc(var(--space-l) * 0.8);
-        margin-bottom: 36px;
+        margin-bottom: 40px;
     }
     .guidefilter {
         font-size: var(--font-size-body);
@@ -3767,6 +3764,10 @@ float: none;
     .inner__text
     {
         grid-column: 1/5;
+    }
+    .inner__text p
+    {
+        padding-right: 5%;
     }
     .inner__nav,
     .guide__footer-links
