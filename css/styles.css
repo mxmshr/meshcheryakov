@@ -1802,7 +1802,7 @@ float: none;
 {
     fill: var(--color-text-primary);
 }
-.inner__container, .inner__table
+.inner__container, .inner__table, .guidegrid
 {
     display: grid;
     -webkit-column-gap: 40px;
@@ -2237,6 +2237,9 @@ float: none;
   background-color: var(--color-text-primary);
   transform: translateY(2px);
 }
+.inner--guide {
+  --guide-list-gap: 36px;
+}
 .guidefilters {
   display: flex;
   flex-wrap: wrap;
@@ -2269,12 +2272,11 @@ float: none;
   }
   .guideli .about {
     display: contents;
+    font-size: var(--font-size-body);
   }
-  /* Название и описание основным шрифтом, под названием метро.
-     Над метро и над описанием по 3px */
+  /* Под названием метро, над метро и над описанием по 3px. */
   .guideli .about-title {
     order: 1;
-    font-size: var(--font-size-body);
   }
   .guideli .geo {
     order: 2;
@@ -2283,7 +2285,6 @@ float: none;
   .guideli .about_description {
     order: 3;
     padding-top: 3px;
-    font-size: var(--font-size-body);
   }
   .guideli .geo br {
     display: none;
@@ -2385,23 +2386,13 @@ float: none;
 }
 .guide {
   grid-column: 1/-1;
-  max-width: 1360px;
   display: grid;
   margin: 0;
   padding: 0;
 }
-.guidegrid {
-  grid-template-columns: repeat(8,minmax(0,1fr));
-  display: grid;
-  gap: 4px;
-  margin: 4px 0;
-}
 .guideli {
   text-align: left;
-  min-height: 120px;
-  /**border-bottom: 1px solid rgba(0, 0, 0, 0.15);**/
-  padding: 0 0 32px 0;
-  position: relative;
+  padding-bottom: var(--guide-list-gap);
 }
 .guidehead {
   font-weight: 100;
@@ -2488,13 +2479,10 @@ float: none;
 .first {
   padding: 0 4px 0 0 !important;
 }
-.guideli .about {
-  grid-column: span 8 / span 8;
-  text-align: left;
-}
 .guideli .about-title {
-    display: flex;
-  }
+  display: flex;
+  margin-bottom: 2px;
+}
 .guideli .about-title sup {
   display: none;
 }
@@ -2518,10 +2506,6 @@ float: none;
   }
 .guideli .price {
   display: none;
-}
-.guideli .geo {
-  grid-column: span 8 / span 8;
-  text-align: left;
 }
 .guideh1 {
   position: relative;
@@ -2600,9 +2584,6 @@ float: none;
     }
 .about_description {
   color: var(--color-text-muted);
-  font-size: 88%;
-  padding-right: 0;
-  padding: 6px 0 2px 0;
 }
 .star {
   color: #333;
@@ -2755,29 +2736,13 @@ float: none;
     {
         grid-column: 1 / -1;
     }
-    /* Единый ритм списка: 32px между кофейнями и после фильтров,
-       перед фильтрами — полтора шага. */
-    .inner--guide
-    {
-        --guide-list-gap: 32px;
-    }
     .guide__header .inner--guide__title
     {
-        margin-bottom: var(--guide-list-gap);
+        margin-bottom: 32px;
     }
     .guide__header .guidefilters
     {
-        margin-top: calc(var(--guide-list-gap) * 1.5);
-        margin-bottom: 0;
-    }
-    .inner--guide .guideli
-    {
-        min-height: 0;
-        padding-bottom: var(--guide-list-gap);
-    }
-    .inner--guide .guidegrid
-    {
-        margin-top: 0;
+        margin-top: 48px;
         margin-bottom: 0;
     }
     .guide__header .guideh1
@@ -2866,10 +2831,6 @@ float: none;
     .guide__header .guideh1 {
         position: relative;
         margin: 4px 0 10px 0;
-    }
-    /* Кофейни в списке гида плотнее друг к другу: 24px вместо 32px */
-    .guideli {
-        padding-bottom: 24px;
     }
     /* Фильтры гида — в плавающей кнопке внизу по центру экрана. Кнопка
        раскрывает над собой карточку со списком фильтров (js в странице
@@ -3004,10 +2965,8 @@ float: none;
         grid-column: 2;
         grid-row: 1 / span 2;
     }
-    /* От ссылок под названием до первой кофейни на глаз вдвое больше,
-       чем между кофейнями: около 92px против 46px */
     .inner--guide__title {
-        margin-bottom: 64px;
+        margin-bottom: 68px;
     }
     /* Плашки сайтов компактнее, как на десктопе: отступы в em, поэтому
        в той же пропорции к шрифту */
@@ -3197,23 +3156,16 @@ float: none;
         margin: 12px 0 12px 0;
     }
     .guidegrid {
-        grid-template-columns: repeat(11,minmax(0,1fr));
-        display: grid;
-        gap: 12px;
-        margin: 4px 0;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: baseline;
     }
     .guideli .about {
-      grid-column: span 8 / span 8;
-      text-align: left;
-      position: relative;
-    }
-    .guideli .price {
-      display: none;
+      grid-column: 1 / 4;
+      font-size: var(--font-size-year);
+      line-height: 1.35;
     }
     .guideli .geo {
-      grid-column: span 3 / span 3;
-      text-align: left;
-      position: relative;
+      grid-column: 4 / -1;
     }
     /* Логотип гида крупнее вместе с названием, в той же пропорции 1,11 */
     .guidelogo {
@@ -3238,10 +3190,6 @@ float: none;
       text-align: right;
       order: 4;
       color: blue;
-    }
-    .about_description {
-      font-size: 100%;
-      padding: 2px 10% 0 0;
     }
     .line
     {
@@ -3695,24 +3643,21 @@ float: none;
           align-items: flex-start;
           grid-gap: 3px;
         }
-    .guideli .about {
-        grid-column: 1/7;
-    }
-    .guideli .geo {
-        grid-column: 7/9;
-    }
     .dot-sokolnicheskaya, .dot-zamoskvoretskaya, .dot-arbatskopokrovskaya, .dot-filevskaya, .dot-kolcevaya, .dot-kaluzhskorizhskaya, .dot-taganskokrasnopresnenskaya, .dot-kalininskaya, .dot-serpuhovskotimiryazevskaya, .dot-lyublinskodmoitrovskaya, .dot-bolshayakolcevaya, .dot-kahovskaya, .dot-butovskaya, .dot-monorels, .dot-mcd, .dot-nekrasovskaya, .dot-troitskaya, .dot-rublyovoarhangelskaya, .dot-biryulovskaya, .dot-solncevskaya {
         height: 12px;
         width: 12px;
     }
-    .guideli {
-        padding: 0 0 24px 0;
+    .guideli .about {
+        padding-right: 5%;
     }
     /* Над фильтрами чуть меньше большого отступа: 64px при --space-l 80px */
     .guidefilters {
         gap: 6px;
         margin-top: calc(var(--space-l) * 0.8);
-        margin-bottom: 32px;
+        margin-bottom: 36px;
+    }
+    .guidefilter {
+        font-size: var(--font-size-body);
     }
     .guideseparator {
         margin-right: 14px;
@@ -3835,14 +3780,9 @@ float: none;
         width: 20px;
         height: 20px;
     }
-    .inner__header
+    .inner__header, .guide__header
     {
         grid-template-columns: repeat(6, 1fr);
-    }
-    .guide__header
-    {
-        grid-template-columns: repeat(6, 1fr);
-        max-width: 1280px;
     }
     /* Логотип слева напротив названия: сетка из двух колонок, обёртка
        .guideh1 не участвует в раскладке. Скруглённая плашка логотипа
@@ -3899,6 +3839,10 @@ float: none;
     .guidefilters {
       grid-column: 1 / -1;
     }
+    .inner--guide__title > .criteria {
+      /* На узких ноутбуках оставляем место для «Самообслуживание». */
+      min-width: 49em;
+    }
     .inner__title
     {
         max-width: none;
@@ -3908,7 +3852,7 @@ float: none;
     {
         max-width: none;
         margin-bottom: 0;
-        grid-column: 1/7;
+        grid-column: 1/5;
         display: grid;
         grid-template-columns: auto 1fr;
         column-gap: 1.2vw;
@@ -4055,7 +3999,7 @@ float: none;
         padding-left: 32px;
         padding-top: 28px;
     }
-    .inner__container, .inner__table
+    .inner__container, .inner__table, .guidegrid
     {
         -webkit-column-gap: 52px;
            -moz-column-gap: 52px;
@@ -4205,7 +4149,7 @@ float: none;
     {
         padding-top: 38px;
     }
-    .inner__container, .inner__table
+    .inner__container, .inner__table, .guidegrid
     {
         -webkit-column-gap: 64px;
            -moz-column-gap: 64px;
@@ -4218,6 +4162,14 @@ float: none;
     .inner__text
     {
         grid-column: 1/4;
+    }
+    .guideli .about
+    {
+        grid-column: 1 / 3;
+    }
+    .guideli .geo
+    {
+        grid-column: 3 / -1;
     }
     .inner__nav
     {
