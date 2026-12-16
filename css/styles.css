@@ -119,7 +119,7 @@
     --font-size-display: calc(16px + 2.22vw);
     --line-height-display: 1.2;
     --font-size-title: calc(28px + 2vw);
-    --line-height-title: 1.05;
+    --line-height-title: 1.06;
     --font-size-year: calc(16px + 0.42vw);
     --font-size-meta: calc(10px + 0.22vw);
     --font-size-tooltip: calc(12px + 0.16vw);
@@ -2253,6 +2253,9 @@ float: none;
 }
 @media (max-width: 767px)
 {
+  .inner--guide {
+    --guide-list-gap: 36px;
+  }
   .guidemeta .guidelinks {
     margin-top: 0;
   }
@@ -2517,6 +2520,9 @@ float: none;
 }
 .guideupdate {
   color: var(--color-text-primary);
+}
+.guideupdate__year {
+  color: var(--color-text-muted);
 }
 .guide__footer-links {
   font-size: var(--font-size-body);
@@ -2828,7 +2834,7 @@ float: none;
         display: none;
     }
     .inner--guide .inner {
-        padding-top: 24px;
+        padding-top: 28px;
     }
     .guide__header .guideh1 {
         position: relative;
@@ -2839,6 +2845,8 @@ float: none;
         margin: 16px 0;
     }
     .guide__header h1 {
+        font-size: 2rem;
+        letter-spacing: -0.015em;
         margin-inline: 15%;
     }
     /* Фильтры гида — в плавающей кнопке внизу по центру экрана. Кнопка
@@ -2975,7 +2983,7 @@ float: none;
         grid-row: 1 / span 2;
     }
     .inner--guide__title {
-        margin-bottom: 68px;
+        margin-bottom: var(--guide-list-gap);
     }
     /* Плашки сайтов компактнее, как на десктопе: отступы в em, поэтому
        в той же пропорции к шрифту */
@@ -3029,12 +3037,6 @@ float: none;
     .feature span
     {
         font-size: calc(20px + 2.22vw);
-    }
-    /* Как у заголовков проектов: у них на узких экранах размер h1
-       по умолчанию, 2em от 16px */
-    .guide__header h1
-    {
-        font-size: 32px;
     }
     .content
     {
