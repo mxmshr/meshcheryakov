@@ -2821,15 +2821,25 @@ float: none;
     }
     .guidemeta {
         font-size: var(--font-size-body);
+        justify-content: center;
         column-gap: 16px;
     }
     .guideseparator {
         display: none;
     }
-    /* Селектор сильнее правил .guideh1 для узких экранов и от 480px */
+    .inner--guide .inner {
+        padding-top: 24px;
+    }
     .guide__header .guideh1 {
         position: relative;
-        margin: 4px 0 12px;
+        margin: 0 0 14px;
+        text-align: center;
+    }
+    .guide__header .guidelogo {
+        margin: 16px 0;
+    }
+    .guide__header h1 {
+        margin-inline: 15%;
     }
     /* Фильтры гида — в плавающей кнопке внизу по центру экрана. Кнопка
        раскрывает над собой карточку со списком фильтров (js в странице
