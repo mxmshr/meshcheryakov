@@ -2275,7 +2275,7 @@ float: none;
   }
   .guideli .about {
     display: contents;
-    font-size: var(--font-size-body);
+    line-height: 1.35;
   }
   /* Под названием метро, над метро и над описанием по 3px. */
   .guideli .about-title {
@@ -2312,7 +2312,8 @@ float: none;
         margin-bottom: 24px;
     }
     .sideblock .sideblock__descr .year,
-    .sideblock .sideblock__absolute span
+    .sideblock .sideblock__absolute span,
+    .guideli .about
     {
         font-size: calc(var(--font-size-year) * 1.2);
     }
@@ -2442,7 +2443,7 @@ float: none;
     padding: 0;
     list-style: none;
 }
-/* «Ничего не нашлось» основным шрифтом, как текст списка */
+/* «Ничего не нашлось» основным шрифтом */
 .guideempty {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
@@ -3562,6 +3563,9 @@ float: none;
     {
         width: 100%;
     }
+    .year {
+        margin-bottom: 8px;
+    }
     .sideblock .sideblock__absolute span
     {
         display: block;
@@ -3651,7 +3655,7 @@ float: none;
     .guidefilters {
         gap: 6px;
         margin-top: calc(var(--space-l) * 0.8);
-        margin-bottom: 40px;
+        margin-bottom: 42px;
     }
     .guidefilter {
         font-size: var(--font-size-body);
