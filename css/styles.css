@@ -1396,14 +1396,13 @@ float: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .inner:has(> .inner__header > .inner__close) {
-        & > :not(.inner__header),
-        & > .inner__header > .inner__detail {
-            animation:
-                project-content-fade 400ms ease-out backwards,
-                project-content-slide 400ms cubic-bezier(0, 0.9, 0.1, 1) backwards;
-            animation-play-state: var(--project-entrance-play-state, running);
-        }
+    .inner:has(> .inner__header > .inner__close) > :not(.inner__header),
+    .inner:has(> .inner__header > .inner__close) > .inner__header > .inner__detail,
+    .inner--guide .inner > .inner__text {
+        animation:
+            project-content-fade 400ms ease-out backwards,
+            project-content-slide 400ms cubic-bezier(0, 0.9, 0.1, 1) backwards;
+        animation-play-state: var(--project-entrance-play-state, running);
     }
 
     /* Контент начинает въезжать после перехода между страницами. */
@@ -2825,10 +2824,7 @@ float: none;
     .guidemeta {
         font-size: var(--font-size-body);
         justify-content: center;
-        column-gap: 16px;
-    }
-    .guideseparator {
-        display: none;
+        margin-inline: -8px;
     }
     .inner--guide .inner {
         padding-top: 28px;
@@ -2842,7 +2838,7 @@ float: none;
         margin: 16px 0;
     }
     .guide__header h1 {
-        font-size: 2rem;
+        font-size: 2.25rem;
         letter-spacing: -0.015em;
         margin-inline: 15%;
     }
