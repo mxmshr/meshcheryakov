@@ -132,6 +132,7 @@
 {
     :root {
         --font-size-body: calc(16.5px + 0.22vw);
+        --font-size-year: calc(18px + 0.5vw);
     }
 }
 
@@ -2275,9 +2276,9 @@ float: none;
   }
   .guideli .about {
     display: contents;
+    font-size: var(--font-size-year);
     line-height: 1.35;
   }
-  /* Под названием метро, над метро и над описанием по 3px. */
   .guideli .about-title {
     order: 1;
   }
@@ -2287,6 +2288,7 @@ float: none;
   }
   .guideli .about_description {
     order: 3;
+    font-size: var(--font-size-body);
     padding-top: 3px;
   }
   .guideli .geo br {
@@ -2311,17 +2313,11 @@ float: none;
     {
         margin-bottom: 24px;
     }
-    .sideblock .sideblock__descr .year,
-    .sideblock .sideblock__absolute span,
-    .guideli .about
-    {
-        font-size: calc(var(--font-size-year) * 1.2);
-    }
     /* Абзацы о себе внизу главной размером годов, чтобы не сливаться
        с названиями проектов над ними */
     .footer .description p
     {
-        font-size: calc(var(--font-size-year) * 1.2);
+        font-size: var(--font-size-year);
     }
 }
 .guidefilter {
@@ -2591,7 +2587,7 @@ float: none;
   color: #333;
 }
 .metrostation {
-  font-size: 88%;
+  font-size: var(--font-size-body);
   margin: 0 0 0 4px;
 }
 .metrostop {
@@ -2819,20 +2815,17 @@ float: none;
     {
         padding-top: 20px;
     }
-    /* Строка «Критерии, На карте, Октябрь» размером станций метро:
-       88% основного шрифта, без точек между пунктами, зазор 16px */
     .guidemeta {
-        font-size: calc(var(--font-size-body) * 0.88);
+        font-size: var(--font-size-body);
         column-gap: 16px;
     }
     .guideseparator {
         display: none;
     }
-    /* Логотип и название гида: 4px сверху и 10px снизу. Селектор
-       сильнее правил .guideh1 для узких экранов и от 480px */
+    /* Селектор сильнее правил .guideh1 для узких экранов и от 480px */
     .guide__header .guideh1 {
         position: relative;
-        margin: 4px 0 10px 0;
+        margin: 4px 0 12px;
     }
     /* Фильтры гида — в плавающей кнопке внизу по центру экрана. Кнопка
        раскрывает над собой карточку со списком фильтров (js в странице
