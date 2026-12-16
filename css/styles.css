@@ -2521,9 +2521,6 @@ float: none;
 .guideupdate {
   color: var(--color-text-primary);
 }
-.guideupdate__year {
-  color: var(--color-text-muted);
-}
 .guide__footer-links {
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
