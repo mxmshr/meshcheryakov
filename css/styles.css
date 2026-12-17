@@ -107,7 +107,7 @@
 
 :root {
     --color-text-primary: #111111;
-    --color-text-muted: #979a9a;
+    --color-text-muted: #888a8a;
     --color-bg-primary: #FFFFFF;
     --color-bg-muted: #f0f3f2;
     --color-border-muted: rgba(0, 0, 0, 0.25);
@@ -126,12 +126,10 @@
     --transition-base: .25s ease-in-out;
     --image-reveal-start-scale: 0.96;
 }
-/* На телефонах основной текст на полпикселя крупнее: около 17,3px вместо
-   16,8px */
 @media (max-width: 767px)
 {
     :root {
-        --font-size-body: calc(16.5px + 0.22vw);
+        --font-size-body: calc(17px + 0.22vw);
         --font-size-year: calc(18px + 0.5vw);
     }
 }
@@ -2278,7 +2276,7 @@ float: none;
   }
   .guideli .about {
     display: contents;
-    font-size: var(--font-size-year);
+    font-size: var(--font-size-body);
     line-height: 1.35;
   }
   .guideli .about-title {
@@ -2290,7 +2288,6 @@ float: none;
   }
   .guideli .about_description {
     order: 3;
-    font-size: var(--font-size-body);
     padding-top: 3px;
   }
   .guideli .geo br {
@@ -3820,17 +3817,11 @@ float: none;
       position: relative;
       top: calc(0.08em + 3px);
     }
-    /* Ссылки под линией. Открытые критерии относятся к ним и стоят на
-       малом шаге, а перед фильтрами большой отступ (он у .guidefilters),
-       как после названия и даты на страницах проектов */
-    /* Ссылки под логотипом и названием. Над заглавными буквами ссылок
-       пустое место строки, около 0,48em: вычитаем чуть меньше (0,4em),
-       чтобы от низа логотипа до букв было немного больше
-       --guide-meta-gap */
+    /* Частично компенсируем свободное место над буквами в строке ссылок. */
     .guidemeta {
       grid-column: 1 / -1;
       grid-row: 2;
-      margin-top: calc(var(--guide-meta-gap) - 0.4em);
+      margin-top: calc(var(--guide-meta-gap) - 0.2em);
     }
     .guidemeta .guidelinks,
     .guideseparator {
