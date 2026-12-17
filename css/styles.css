@@ -2818,8 +2818,11 @@ float: none;
     {
         padding-top: 20px;
     }
+    .guidemeta,
+    .metrostation {
+        font-size: calc(var(--font-size-body) - 2px);
+    }
     .guidemeta {
-        font-size: var(--font-size-body);
         justify-content: center;
         margin-inline: -8px;
     }
