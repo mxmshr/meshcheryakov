@@ -107,9 +107,12 @@
 
 :root {
     --color-text-primary: #111111;
-    --color-text-muted: #888a8a;
+    --color-text-muted: rgba(0, 0, 0, 0.4);
+    --color-text-inverse-muted: rgba(255, 255, 255, 0.5);
     --color-bg-primary: #FFFFFF;
-    --color-bg-muted: #f0f3f2;
+    --color-bg-muted: rgba(0, 0, 0, 0.07);
+    --color-bg-hover: rgba(0, 0, 0, 0.1);
+    --color-link-underline: color-mix(in srgb, currentColor 40%, transparent);
     --color-border-muted: rgba(0, 0, 0, 0.25);
     --color-border-subtle: rgba(0, 0, 0, 0.12);
     --color-border-inverse-muted: rgba(255, 255, 255, 0.25);
@@ -123,6 +126,7 @@
     --font-size-year: calc(16px + 0.42vw);
     --font-size-meta: calc(10px + 0.22vw);
     --font-size-tooltip: calc(12px + 0.16vw);
+    --tooltip-radius: 1px;
     --transition-base: .25s ease-in-out;
     --image-reveal-start-scale: 0.96;
 }
@@ -584,7 +588,7 @@ float: none;
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-skip-ink: none;
-    text-decoration-color: var(--color-border-muted);
+    text-decoration-color: var(--color-link-underline);
     opacity: 1;
     -webkit-transition: var(--transition-base);
             transition: var(--transition-base);
@@ -1294,7 +1298,7 @@ float: none;
     left: 0;
     text-align: center;
     content: 'Проекты под NDA';
-    color: #BEBEBE;
+    color: var(--color-text-muted);
 }
 .description {
     margin-bottom: 40px;
@@ -1346,7 +1350,7 @@ float: none;
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-skip-ink: none;
-    text-decoration-color: var(--color-border-muted);
+    text-decoration-color: var(--color-link-underline);
     color: var(--color-text-primary);
 }
 @media (hover: hover)
@@ -1480,7 +1484,7 @@ float: none;
     text-decoration-line: underline;
     text-decoration-style: solid;
     text-decoration-skip-ink: none;
-    text-decoration-color: var(--color-border-muted);
+    text-decoration-color: var(--color-link-underline);
   }
 @media (hover: hover)
 {
@@ -1489,16 +1493,6 @@ float: none;
       text-decoration-color: var(--color-text-primary);
       }
 }
-.inner--dark .sideblock--inner a
-  {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-underline-position: from-font;
-    text-decoration-line: underline;
-    text-decoration-style: solid;
-    text-decoration-skip-ink: none;
-    text-decoration-color: var(--color-border-inverse-muted);
-  }
 @media (hover: hover)
 {
     .inner--dark .sideblock--inner a:hover
@@ -1516,7 +1510,7 @@ float: none;
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-skip-ink: none;
-  text-decoration-color: var(--color-border-muted);
+  text-decoration-color: var(--color-link-underline);
   -webkit-transition: var(--transition-base);
           transition: var(--transition-base);
           transition: var(--transition-base), -webkit-transform var(--transition-base);
@@ -1529,16 +1523,6 @@ float: none;
       -webkit-transition: 0s ease-in-out;
               transition: 0s ease-in-out;
     }
-}
-.inner--dark .inner__text a, .inner--dark .inner__detail a, .inner--dark .inner__nav a
-{
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-underline-position: from-font;
-  text-decoration-line: underline;
-  text-decoration-style: solid;
-  text-decoration-skip-ink: none;
-  text-decoration-color: var(--color-border-inverse-muted);
 }
 @media (hover: hover)
 {
@@ -1558,6 +1542,18 @@ float: none;
 /* Ссылки на живые сайты в шапке проекта — плашки с фавиконом: на тёмном
    фоне чуть темнее фона, на светлом чуть светлее. Текст размера body,
    несколько плашек стоят друг за другом и переносятся целиком */
+.inner__sites
+{
+    --site-bg-rgb: 255, 255, 255;
+    --site-bg-opacity: 0.5;
+    --site-bg-hover-opacity: 0.75;
+}
+.inner--dark .inner__sites
+{
+    --site-bg-rgb: 0, 0, 0;
+    --site-bg-opacity: 0.15;
+    --site-bg-hover-opacity: 0.25;
+}
 .inner__detail.inner__sites
 {
     display: flex;
@@ -1578,34 +1574,45 @@ float: none;
         row-gap: 4px;
     }
 }
-.inner__header .inner__sites .inner__site
+.inner__header .inner__sites :is(.inner__site, .inner__award)
 {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
-    padding: 0.3em 0.75em 0.3em 0.5em;
-    border-radius: 0.4em;
-    background: rgba(255, 255, 255, 0.45);
+    height: calc((var(--line-height-body) + 0.5) * 1em);
+    border-radius: 3px;
+    background: rgba(var(--site-bg-rgb), var(--site-bg-opacity));
     color: inherit;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color var(--transition-base);
 }
-.inner--dark .inner__header .inner__sites .inner__site
+.inner__header .inner__sites .inner__site
 {
-    background: rgba(0, 0, 0, 0.14);
+    gap: 0.4em;
+    padding: 0 0.5em 0 0.4em;
+}
+@media (min-width: 768px) and (max-width: 1024px)
+{
+    .inner__header .inner__sites :is(.inner__site, .inner__award)
+    {
+        height: calc((var(--line-height-body) + 0.6) * 1em);
+    }
+    .inner__header .inner__sites .inner__site
+    {
+        padding: 0 0.75em 0 0.5em;
+    }
+}
+.inner__header .inner__sites :is(.inner__site, .inner__award):focus-visible
+{
+    background: rgba(var(--site-bg-rgb), var(--site-bg-hover-opacity));
 }
 @media (hover: hover)
 {
     /* Как у подчёркнутых ссылок: при наведении мгновенно, обратно плавно */
-    .inner__header .inner__sites .inner__site:hover
+    .inner__header .inner__sites :is(.inner__site, .inner__award):hover
     {
-        background: rgba(255, 255, 255, 0.7);
+        background: rgba(var(--site-bg-rgb), var(--site-bg-hover-opacity));
         transition: 0s ease-in-out;
-    }
-    .inner--dark .inner__header .inner__sites .inner__site:hover
-    {
-        background: rgba(0, 0, 0, 0.24);
     }
 }
 /* Все иконки одного размера: логотипы Octopus и Tweek обрезаны вплотную
@@ -1642,15 +1649,15 @@ float: none;
 .project--404, .inner--error404
 {
     background-color: var(--color-bg-primary);
-    color: #898989;
+    color: var(--color-text-muted);
 }
 .inner--error404 a {
-  color: #9FA0A0;
+  color: inherit;
 }
 @media (hover: hover)
 {
     .inner--error404 a:hover {
-      color: #898989;
+      color: var(--color-text-primary);
     }
 }
 /* Цвет на :root доступен переходу, а body использует тот же цвет
@@ -1660,9 +1667,14 @@ float: none;
     --project-bg: #e9e9e9;
     background-color: var(--project-bg);
 }
-.project--traktor, .inner--traktor, :root:has(.inner--traktor)
+.project--traktor
 {
     --project-bg: #F1F3F2;
+    background-color: var(--project-bg);
+}
+.inner--traktor, :root:has(.inner--traktor)
+{
+    --project-bg: #F2F2F2;
     background-color: var(--project-bg);
 }
 .project--guide, .inner--guide
@@ -1776,6 +1788,7 @@ float: none;
 }
 .inner--uxks, :root:has(.inner--uxks)
 {
+    --color-text-inverse-muted: #F0F3F2;
     background-color: #999;
 }
 .inner--thegem, :root:has(.inner--thegem)
@@ -1789,7 +1802,7 @@ float: none;
 }
 .inner--dark .sideblock
 {
-    color: var(--color-bg-muted);
+    color: var(--color-text-inverse-muted);
 }
 .inner--rar, .inner--silavetra, .inner--guide
 {
@@ -1964,60 +1977,31 @@ float: none;
 {
     margin-bottom: var(--space-l);
 }
+.inner__date
+{
+    opacity: 0.5;
+}
 .guide__header .inner__title,  .inner--guide__title  {
     max-width: 100%!important;
 }
-/* Награды Product Hunt в одной строке с плашками сайтов, сразу за ними:
-   значки чуть выше текста плашки, по центру её высоты. От плашки отступ
-   вдвое больше, чем между плашками: 8px gap + 8px */
+/* Награды переносятся вместе и сохраняют интервал между ссылками. */
 .inner__sites .inner__awards
 {
     display: inline-flex;
-    align-items: center;
-    margin-left: 8px;
+    column-gap: inherit;
 }
 .inner__award
 {
     position: relative;
-    display: block;
-    /* Значок Product Hunt — шестиугольник 132×144, ширина по пропорциям */
-    height: 1.8em;
-    line-height: 0;
-    text-decoration: none;
+    aspect-ratio: 1;
+    justify-content: center;
 }
-.inner__award + .inner__award
-{
-    margin-left: 0.25em;
-}
-/* Значок из двух слоёв, как плашка сайта: шестиугольник с прозрачностью
-   фона плашки (на светлом фоне белый 45%, на тёмном чёрный 14%) и поверх
-   рисунок цвета текста плашки (чёрный и белый). Селектор с .inner__sites
-   перебивает общее правило .inner__detail img */
-.inner__sites .inner__award img
+.inner__sites .inner__award .inner__award-line
 {
     display: block;
     width: auto;
-    height: 100%;
-    margin: 0;
-}
-.inner__sites .inner__award-badge
-{
-    opacity: 0.45;
-    transition: opacity var(--transition-base), transform var(--transition-base);
-}
-.inner--dark .inner__sites .inner__award-badge
-{
-    filter: brightness(0);
-    opacity: 0.14;
-}
-/* Рисунок меньше шестиугольника и стоит по его центру */
-.inner__sites .inner__award .inner__award-line
-{
-    position: absolute;
-    top: 50%;
-    left: 50%;
     height: 1.6em;
-    transform: translate(-50%, -50%);
+    margin: 0;
     filter: brightness(0);
     transition: transform var(--transition-base);
 }
@@ -2025,35 +2009,14 @@ float: none;
 {
     filter: none;
 }
-/* При наведении шестиугольник темнеет как плашка: сразу, а обратно плавно.
-   Значок быстро приподнимается (0,1 с) и медленнее опускается обратно
-   (--transition-base); сдвигаются картинки, а не ссылка, чтобы область
-   наведения не уезжала из-под курсора */
+/* При наведении поднимается только значок, область ссылки остаётся на месте. */
 @media (hover: hover)
 {
-    .inner__sites .inner__award:hover .inner__award-badge
-    {
-        opacity: 0.7;
-        transform: translateY(-2px);
-        transition: opacity 0s ease-in-out, transform .1s ease-out;
-    }
     .inner__sites .inner__award:hover .inner__award-line
     {
-        transform: translate(-50%, calc(-50% - 2px));
+        transform: translateY(-1px);
         transition: transform .1s ease-out;
     }
-    .inner--dark .inner__sites .inner__award:hover .inner__award-badge
-    {
-        opacity: 0.24;
-    }
-}
-.inner__sites .inner__award:focus-visible .inner__award-badge
-{
-    opacity: 0.7;
-}
-.inner--dark .inner__sites .inner__award:focus-visible .inner__award-badge
-{
-    opacity: 0.24;
 }
 /* Селектор с .inner__header перебивает общее правило .inner__header span */
 .inner__header .inner__award-tip
@@ -2065,7 +2028,7 @@ float: none;
     left: 50%;
     z-index: 2;
     padding: 4px 8px;
-    border-radius: 4px;
+    border-radius: var(--tooltip-radius);
     background: #111;
     color: var(--color-bg-primary);
     font-size: var(--font-size-meta);
@@ -2203,7 +2166,7 @@ float: none;
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-skip-ink: none;
-  text-decoration-color: var(--color-border-muted);
+  text-decoration-color: var(--color-link-underline);
   -webkit-transition: var(--transition-base);
           transition: var(--transition-base);
 }
@@ -2335,7 +2298,7 @@ float: none;
 }
 .guidefilter:not(.guidefilter--active):hover,
 .guidefilter:not(.guidefilter--active):focus-visible {
-  background: #e4e8e6;
+  background: var(--color-bg-hover);
   outline: none;
   /* Как у ссылок: наведение срабатывает мгновенно, а возврат — плавно */
   transition-duration: 0s;
@@ -2350,7 +2313,7 @@ float: none;
 }
 .guidefilter__tooltip {
   background: #111;
-  border-radius: 4px;
+  border-radius: var(--tooltip-radius);
   bottom: calc(100% + 8px);
   color: var(--color-bg-primary);
   font-size: var(--font-size-meta);
@@ -2564,7 +2527,7 @@ float: none;
       color: var(--color-bg-primary);
       text-align: center;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: var(--tooltip-radius);
       position: absolute;
       z-index: 1;
       bottom: 125%; /* над иконкой */
@@ -2583,7 +2546,7 @@ float: none;
   color: var(--color-text-muted);
 }
 .star {
-  color: #333;
+  color: var(--color-text-primary);
 }
 .metrostation {
   font-size: var(--font-size-body);
@@ -2845,6 +2808,12 @@ float: none;
     /* Фильтры гида — в плавающей кнопке внизу по центру экрана. Кнопка
        раскрывает над собой карточку со списком фильтров (js в странице
        ставит .guidefilters--open). Строки фильтров в шапке нет */
+    .guidefab,
+    .guidefilters {
+        background: var(--color-bg-muted);
+        -webkit-backdrop-filter: blur(30px);
+                backdrop-filter: blur(30px);
+    }
     .guidefab {
         position: fixed;
         z-index: 30;
@@ -2857,12 +2826,6 @@ float: none;
         padding: 10px 20px;
         border: 0;
         border-radius: 999px;
-        /* Полупрозрачная светло-серая подложка #ECEEED с размытием того,
-           что под ней (непрозрачность и размытие как у плавающей кнопки на
-           area17.com). С выбранными фильтрами кнопка чёрная (.guidefab--active) */
-        background: rgba(236, 238, 237, 0.8);
-        -webkit-backdrop-filter: blur(30px);
-                backdrop-filter: blur(30px);
         color: var(--color-text-primary);
         font: inherit;
         font-size: var(--font-size-body);
@@ -2872,9 +2835,9 @@ float: none;
         /* Без зума по двойному касанию: повторный тап закрывает список */
         touch-action: manipulation;
     }
-    /* Пока список открыт, а фильтры не выбраны, кнопка серая #E4E5E5 */
+    /* Пока список открыт, а фильтры не выбраны, кнопка чуть темнее. */
     .guidefab[aria-expanded="true"] {
-        background: rgba(228, 229, 229, 0.92);
+        background: var(--color-bg-hover);
     }
     /* С выбранными фильтрами чёрная, и при открытом списке тоже */
     .guidefab.guidefab--active {
@@ -2882,7 +2845,7 @@ float: none;
         color: var(--color-bg-primary);
     }
     .guidefab__count {
-        color: var(--color-text-muted);
+        color: var(--color-text-inverse-muted);
     }
     .guidefilters {
         position: fixed;
@@ -2903,10 +2866,6 @@ float: none;
         align-items: stretch;
         gap: 0;
         border-radius: 16px;
-        /* Такая же подложка, как у кнопки */
-        background: rgba(236, 238, 237, 0.8);
-        -webkit-backdrop-filter: blur(30px);
-                backdrop-filter: blur(30px);
         touch-action: manipulation;
         opacity: 0;
         visibility: hidden;
@@ -2977,12 +2936,6 @@ float: none;
     }
     .inner--guide__title {
         margin-bottom: var(--guide-list-gap);
-    }
-    /* Плашки сайтов компактнее, как на десктопе: отступы в em, поэтому
-       в той же пропорции к шрифту */
-    .inner__header .inner__sites .inner__site
-    {
-        padding: 0.25em 0.5em 0.25em 0.4em;
     }
     .inner__nav
     {
@@ -3495,11 +3448,6 @@ float: none;
     {
         font-size: var(--font-size-display);
         margin-left: -2px;
-    }
-    /* Плашки сайтов на десктопе компактнее */
-    .inner__header .inner__sites .inner__site
-    {
-        padding: 0.25em 0.5em 0.25em 0.4em;
     }
     .sideblock_left .sideblock__descr
     {
