@@ -1,6 +1,6 @@
 // Крестик на странице проекта всегда возвращает на главную: поверх неё
 // открыт только один проект, даже если между проектами переходили
-// по ссылкам в футере. Каждая страница помнит, на сколько шагов истории
+// по ссылкам в футере или стрелками. Каждая страница помнит, на сколько шагов истории
 // она дальше главной (в history.state, поэтому значение переживает
 // «Назад», «Вперёд» и перезагрузку), и крестик отматывает историю сразу
 // на главную — браузер вернёт прежнюю позицию скролла, как кнопка «Назад».
@@ -78,6 +78,26 @@
   window.addEventListener('pageshow', function () {
     var current = (history.state || {})[KEY];
     try { sessionStorage.setItem(KEY, String(current || 0)); } catch (err) {}
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.isContentEditable || e.target.closest('input, textarea, select, video, audio, [role="slider"]')) return;
+
+    if (e.key === 'Escape') {
+      var close = document.querySelector('.inner__header .inner__close');
+      if (!close || document.fullscreenElement) return;
+      e.preventDefault();
+      close.click();
+      return;
+    }
+
+    // Порядок проектов задают ссылка на предыдущий в head и следующая в футере.
+    var link = document.querySelector(e.key === 'ArrowLeft' ? 'link[rel="prev"]' : '.inner__nav a[rel="next"]');
+    if (!link) return;
+    e.preventDefault();
+    location.assign(link.href);
   });
 
   document.addEventListener('click', function (e) {
