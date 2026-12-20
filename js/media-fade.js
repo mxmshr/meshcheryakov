@@ -1,9 +1,8 @@
-// Каждый макет проявляется после загрузки и декодирования. Карточки на
-// главной появляются отдельно (data-ignore-media у .emerge).
+// Сами карточки появляются независимо от загрузки макетов (data-ignore-media).
 (function () {
   function mark(el) { el.classList.add('is-loaded'); }
 
-  async function reveal(img) {
+  async function prepare(img) {
     if (!img.complete) {
       await new Promise(function (resolve) {
         img.addEventListener('load', resolve, { once: true });
@@ -11,13 +10,25 @@
       });
     }
     if (img.naturalWidth && img.decode) await img.decode().catch(function () {});
+    return img;
+  }
+
+  function reveal(img) {
     if (img.naturalWidth) mark(img);
     else img.classList.add('is-load-error');
   }
 
-  document.querySelectorAll(
-    '.project a:not(.project__caption) img, .inner :is(.inner__img, .grid-item, .inner__tile) img'
-  ).forEach(reveal);
+  // Все слои одной карточки проявляем вместе, чтобы сквозь передний
+  // макет не было видно задние. Ошибка загрузки не блокирует остальные.
+  document.querySelectorAll('.project a:not(.project__caption)').forEach(async function (card) {
+    var images = await Promise.all(Array.from(card.querySelectorAll('img'), prepare));
+    if (images.length > 1) mark(card);
+    images.forEach(reveal);
+  });
+
+  document.querySelectorAll('.inner :is(.inner__img, .grid-item, .inner__tile) img').forEach(function (img) {
+    prepare(img).then(reveal);
+  });
 
   // Видео грузится, только когда карточка подлетает к экрану (preload="none",
   // запуск в js/lazy-video.js). Под роликом лежит обложка-картинка,

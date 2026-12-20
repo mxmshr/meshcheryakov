@@ -787,20 +787,25 @@ float: none;
         aspect-ratio: 5 / 3;
     }
 }
-/* Макеты проявляются по мере загрузки. Отдельное свойство scale
-   совмещается с transform при наведении на карточку. */
+/* На многослойном превью прозрачность и масштаб меняются только у общей
+   ссылки. Сами слои остаются непрозрачными и двигаются при наведении. */
 @media (prefers-reduced-motion: no-preference) {
-    .media-fade :is(.project a:not(.project__caption), .inner :is(.inner__img, .grid-item, .inner__tile)) img {
-        &:not(.is-loaded, .is-load-error) {
-            opacity: 0;
-        }
+    .media-fade :is(.project a:not(.project__caption), .inner :is(.inner__img, .grid-item, .inner__tile)) img:not(.is-loaded, .is-load-error) {
+        opacity: 0;
+    }
 
-        &.is-loaded {
-            animation:
-                image-fade-in 500ms ease-out,
-                image-zoom-in 500ms cubic-bezier(0, 0.75, 0.25, 1);
-            animation-play-state: var(--project-entrance-play-state, running);
-        }
+    .media-fade .project a.is-loaded,
+    .media-fade .project a:not(.project__caption, .is-loaded) img.is-loaded,
+    .media-fade .inner :is(.inner__img, .grid-item, .inner__tile) img.is-loaded {
+        animation:
+            image-fade-in 500ms ease-out,
+            image-zoom-in 500ms cubic-bezier(0, 0.75, 0.25, 1);
+        animation-play-state: var(--project-entrance-play-state, running);
+    }
+
+    /* У обрезанных снизу макетов нижняя кромка остаётся на месте. */
+    .media-fade .project:not(.project--center) a.is-loaded {
+        transform-origin: center bottom;
     }
 
     @keyframes image-fade-in {
@@ -811,6 +816,11 @@ float: none;
         from { scale: var(--image-reveal-start-scale); }
         to { scale: 1; }
     }
+}
+
+.media-fade .project a.is-loaded img.is-load-error
+{
+    visibility: hidden;
 }
 
 /* Обложка видна до начала воспроизведения. */
