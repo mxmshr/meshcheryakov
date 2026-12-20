@@ -686,6 +686,7 @@ float: none;
    строка нулевой высоты у верха пункта, сдвиг вниз на 0,25em, 3px от
    ссылки */
 .navigation .mainmenu__item {
+    --color-link-underline: transparent;
     position: relative;
 }
 /* На узких экранах меню в колонку, и пункт растягивается на всю её
@@ -1955,8 +1956,6 @@ float: none;
 }
 .guide__header h1
 {
-    /* Название гида того же размера, что и заголовки проектов
-       (.inner__header h1) */
     font-size: var(--font-size-display);
     line-height: var(--line-height-title);
     font-weight: 400;
@@ -2233,6 +2232,7 @@ float: none;
 }
 .inner--guide {
   --guide-list-gap: 38px;
+  --color-link-underline: transparent;
 }
 .guidefilters {
   display: flex;
@@ -2269,7 +2269,7 @@ float: none;
   }
   .guideli .about {
     display: contents;
-    font-size: var(--font-size-body);
+    font-size: calc(var(--font-size-body) * 1.1);
     line-height: 1.35;
   }
   .guideli .about-title {
@@ -2410,15 +2410,6 @@ float: none;
 .guidetoggle {
   cursor: pointer;
 }
-.criteriacutactive {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-underline-position: from-font;
-  text-decoration-line: underline;
-  text-decoration-style: solid;
-  text-decoration-skip-ink: none;
-  text-decoration-color: var(--color-text-primary);
-}
 
 .criteria {
     display: none;
@@ -2471,7 +2462,6 @@ float: none;
 }
 .guideli .about-title {
   display: flex;
-  margin-bottom: 2px;
 }
 .guideli .about-title sup {
   display: none;
@@ -2501,10 +2491,9 @@ float: none;
   position: relative;
   margin: 4px 0 12px 0;
 }
-/* На телефонах логотип calc(64px + 2vw) × 1,15 × 0,9; на планшетах
-   и десктопе свои размеры */
+/* На планшетах и десктопе у логотипа свои размеры. */
 .guidelogo {
-  height: calc(66.24px + 2.07vw);
+  height: calc(73px + 2.28vw);
   margin: -7px 18px 15px 0;
 }
 .guideupdate {
@@ -2690,46 +2679,6 @@ float: none;
         align-items: flex-start;
         grid-gap: 3px;
     }
-    /* Та же сетка и оптическое выравнивание, что на десктопе. */
-    .guide__header .inner--guide__title
-    {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 1.2vw;
-    }
-    .guide__header .guideh1
-    {
-        display: contents;
-    }
-    .guide__header .guidelogo
-    {
-        grid-column: 1;
-        grid-row: 1;
-        align-self: start;
-        height: calc(20.4px + 2.831vw);
-        margin: calc(-2.545px - 0.354vw) 0 0 0;
-        position: relative;
-        top: 3px;
-    }
-    .guide__header .guideh1 h1
-    {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: var(--font-size-display);
-        position: relative;
-        top: calc(0.08em + 3px);
-    }
-    .guide__header .guidemeta
-    {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        margin-top: 12px;
-    }
-    .guide__header .criteria,
-    .guide__header .guidefilters
-    {
-        grid-column: 1 / -1;
-    }
     .guide__header .inner--guide__title
     {
         margin-bottom: 36px;
@@ -2737,16 +2686,6 @@ float: none;
     .guide__header .guidefilters
     {
         margin-top: 48px;
-        margin-bottom: 0;
-    }
-    .guide__header .guideh1
-    {
-        margin-bottom: 8px;
-    }
-    .guide__header .guidemeta .guidelinks,
-    .guide__header .guideseparator
-    {
-        margin-top: 0;
         margin-bottom: 0;
     }
     .guide__header .guideseparator
@@ -2986,8 +2925,7 @@ float: none;
     .inner__text a,
     .inner__detail:not(.inner__sites) a,
     .inner__nav a,
-    .link,
-    .criteriacutactive
+    .link
     {
         text-underline-offset: 2px;
     }
@@ -3154,10 +3092,47 @@ float: none;
     .guideli .geo {
       grid-column: 4 / -1;
     }
-    /* Логотип гида крупнее вместе с названием, в той же пропорции 1,11 */
+    .inner--guide__title {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.2vw;
+    }
+    /* Логотип занимает обе строки. Верхние 12 из 96 единиц SVG
+       выступают над квадратной плашкой. */
     .guidelogo {
-      height: calc(71px + 2.22vw);
-      margin: -8px 20px 16px 0;
+      --logo-height: calc(1.2 * var(--font-size-display) + 2 * var(--font-size-body));
+      grid-column: 1;
+      grid-row: 1 / 3;
+      align-self: start;
+      height: var(--logo-height);
+      margin: calc(var(--logo-height) / -8) 0 0;
+      position: relative;
+      top: 3px;
+    }
+    .guideh1 {
+      display: contents;
+    }
+    .guide__header h1 {
+      grid-column: 2;
+      grid-row: 1;
+      /* Сохраняем высоту строки, чтобы ссылки оставались на месте. */
+      line-height: calc(var(--font-size-display) * var(--line-height-title));
+      position: relative;
+      top: calc(0.08em + 3px);
+    }
+    .guidemeta {
+      grid-column: 2;
+      grid-row: 2;
+      margin-top: calc(0.35em + 3px);
+    }
+    .guidemeta .guidelinks,
+    .guideseparator {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .inner--guide__title > .criteria,
+    .guidefilters {
+      grid-column: 1 / -1;
     }
     .parking {
       display: none;
@@ -3249,25 +3224,15 @@ float: none;
         grid-template-columns: repeat(6, 1fr);
         grid-column: 1/7;
     }
-    /* На планшетах заголовки проектов и гида на 4px крупнее, чем
-       на десктопе: колонка текста широкая, и с --font-size-display
-       заголовок терялся. С 1025px снова --font-size-display */
+    /* На планшетах заголовки проектов на 4px крупнее базового размера. */
     .inner__header h1
     {
         font-size: calc(20px + 2.22vw);
         margin-left: -1px;
     }
-    .guide__header h1
-    {
-            line-height: var(--line-height-title);
-    }
     .feature span
     {
         font-size: var(--font-size-display);
-    }
-    .guide__header h1
-    {
-        font-size: calc(20px + 2.22vw);
     }
     .header__text
     {
@@ -3565,14 +3530,10 @@ float: none;
     width: 28px;
     height: 28px;
     }
-    .feature span
-    {
-        font-size: calc(11px + 2.22vw);
-    }
-    /* Название гида снова размером заголовков проектов */
+    .feature span,
     .guide__header h1
     {
-        font-size: var(--font-size-display);
+        font-size: calc(11px + 2.22vw);
     }
     .header
     {
@@ -3763,54 +3724,9 @@ float: none;
     {
         grid-template-columns: repeat(6, 1fr);
     }
-    /* Логотип слева напротив названия: сетка из двух колонок, обёртка
-       .guideh1 не участвует в раскладке. Скруглённая плашка логотипа
-       (нижние 84 из 96 точек рисунка, сверху выступает фигура) чуть выше
-       строки названия, верх плашки вровень с её верхом */
-    .guidelogo {
-      grid-column: 1;
-      grid-row: 1;
-      align-self: start;
-      /* Высота 1,2753 размера названия, сдвиг вверх 0,159 его размера:
-         при названии calc(16px + 2.22vw) */
-      height: calc(20.4px + 2.831vw);
-      margin: calc(-2.545px - 0.354vw) 0 0 0;
-      /* Вместе с названием опущен на 3px; через top, чтобы ссылки
-         и фильтры под ними не сдвинулись */
-      position: relative;
-      top: 3px;
-    }
-    /* Крестик стоит вровень с верхом заглавных букв названия: название
-       того же размера, что у проектов, но сдвинуто вниз вместе
-       с логотипом, поэтому и крестик опущен на столько же */
+    /* Крестик смещён вниз вместе с логотипом. */
     .inner--guide .inner__close {
       top: calc(2.97px + 0.014vw);
-    }
-    .guideh1 {
-      display: contents;
-    }
-    /* Название сдвинуто чуть вниз: середина заглавных букв по центру
-       плашки логотипа, а не выше неё. Сдвиг через top, чтобы строка
-       не стала выше и ссылки под ней остались на месте */
-    .guide__header h1 {
-      grid-column: 2;
-      grid-row: 1;
-      position: relative;
-      top: calc(0.08em + 3px);
-    }
-    /* Частично компенсируем свободное место над буквами в строке ссылок. */
-    .guidemeta {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      margin-top: calc(var(--guide-meta-gap) - 0.2em);
-    }
-    .guidemeta .guidelinks,
-    .guideseparator {
-      margin-bottom: 0;
-    }
-    .inner--guide__title > .criteria,
-    .guidefilters {
-      grid-column: 1 / -1;
     }
     .inner--guide__title > .criteria {
       /* На узких ноутбуках оставляем место для «Самообслуживание». */
@@ -3826,10 +3742,6 @@ float: none;
         max-width: none;
         margin-bottom: 0;
         grid-column: 1/5;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 1.2vw;
-        --guide-meta-gap: 22px;
     }
     .inner__detail
     {
@@ -3922,11 +3834,11 @@ float: none;
         padding-top: 26px;
         padding-bottom: 36px;
     }
+    .guide__header h1 {
+        top: calc(0.08em + 1px);
+    }
     .crol {
         gap: 24px 40px;
-    }
-    .inner--guide__title {
-        --guide-meta-gap: 24px;
     }
     .content
     {
@@ -4076,9 +3988,6 @@ float: none;
     }
     .crol {
         gap: 32px 52px;
-    }
-    .inner--guide__title {
-        --guide-meta-gap: 28px;
     }
     .content
     {
