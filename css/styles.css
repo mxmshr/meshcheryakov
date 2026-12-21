@@ -1441,7 +1441,7 @@ float: none;
     .inner:has(> .inner__header > .inner__close) > :not(.inner__header),
     .inner:has(> .inner__header > .inner__close) > .inner__header > .inner__detail,
     .inner--guide .inner > .inner__text,
-    .guide__header :is(.guidelogo, h1, .guidemeta),
+    .guide__header :is(h1, .guidemeta),
     .guidefilters,
     .guidefab {
         animation:
@@ -1450,8 +1450,21 @@ float: none;
         animation-play-state: var(--project-entrance-play-state, running);
     }
 
-    .guide__header :is(.guidelogo, h1, .guidemeta) {
-        --project-entrance-y: -4rem;
+    /* Текст появляется из-за неподвижного логотипа. */
+    .guidelogo {
+        position: relative;
+        z-index: 1;
+        background-color: var(--color-bg-primary);
+    }
+
+    .guide__header :is(h1, .guidemeta) {
+        --project-entrance-from: 0 -4rem;
+    }
+
+    @media (min-width: 768px) {
+        .guide__header :is(h1, .guidemeta) {
+            --project-entrance-from: -4rem 0;
+        }
     }
 
     /* Контент начинает въезжать после перехода между страницами. */
@@ -1464,7 +1477,7 @@ float: none;
     }
 
     @keyframes project-content-slide {
-        from { translate: 0 var(--project-entrance-y, 4rem); }
+        from { translate: var(--project-entrance-from, 0 4rem); }
     }
 }
 
