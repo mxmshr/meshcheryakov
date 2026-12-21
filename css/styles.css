@@ -538,7 +538,7 @@ float: none;
     --year-line-height: 1.35;
     --year-gap: calc(var(--font-size-year) * var(--year-line-height));
     /* Над цифрами оставляем чуть больше воздуха, чем под ними. */
-    --year-divider-gap: calc(0.875 * var(--year-gap));
+    --year-divider-gap: calc(0.9 * var(--year-gap));
 }
 .sideblock__absolute {
     position: sticky;
@@ -1440,11 +1440,18 @@ float: none;
 @media (prefers-reduced-motion: no-preference) {
     .inner:has(> .inner__header > .inner__close) > :not(.inner__header),
     .inner:has(> .inner__header > .inner__close) > .inner__header > .inner__detail,
-    .inner--guide .inner > .inner__text {
+    .inner--guide .inner > .inner__text,
+    .guide__header :is(.guidelogo, h1, .guidemeta),
+    .guidefilters,
+    .guidefab {
         animation:
             project-content-fade 400ms ease-out backwards,
             project-content-slide 400ms cubic-bezier(0, 0.9, 0.1, 1) backwards;
         animation-play-state: var(--project-entrance-play-state, running);
+    }
+
+    .guide__header :is(.guidelogo, h1, .guidemeta) {
+        --project-entrance-y: -4rem;
     }
 
     /* Контент начинает въезжать после перехода между страницами. */
@@ -1457,7 +1464,7 @@ float: none;
     }
 
     @keyframes project-content-slide {
-        from { translate: 0 4rem; }
+        from { translate: 0 var(--project-entrance-y, 4rem); }
     }
 }
 
@@ -2822,6 +2829,8 @@ float: none;
         color: var(--color-text-inverse-muted);
     }
     .guidefilters {
+        /* При входе снизу появляется кнопка, а само меню открывается по нажатию. */
+        animation: none;
         position: fixed;
         z-index: 30;
         left: 50%;
@@ -2924,6 +2933,12 @@ float: none;
 }
 @media (max-width: 1024px)
 {
+    .home-page {
+        --year-divider-gap: var(--year-gap);
+    }
+    .year {
+        margin-bottom: 0.25lh;
+    }
     .work__descr a,
     .footer__link,
     .sideblock--inner a,
@@ -3082,7 +3097,7 @@ float: none;
     .guidefilters {
       gap: 6px;
       margin-top: 48px;
-      margin-bottom: clamp(32px, 2vw, 44px);
+      margin-bottom: clamp(32px, 2.25vw, 44px);
     }
     .guidefilter {
       padding: 8px 14px 8px 14px;
