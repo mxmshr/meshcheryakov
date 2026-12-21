@@ -2039,11 +2039,12 @@ float: none;
 .guide__header .inner__title,  .inner--guide__title  {
     max-width: 100%!important;
 }
-/* Резервируем место для раскрытой группы. В покое сдвигаем значки
-   на 4px за каждый шаг, увеличивая перекрытие с 4px до 8px. */
+/* Резервируем место для раскрытой группы, а в покое сдвигаем значки. */
 .inner__awards
 {
-    --award-shift: -4px;
+    --award-gap: -0.4em;
+    --award-gap-open: -0.25em;
+    --award-shift: calc(var(--award-gap) - var(--award-gap-open));
     position: relative;
     display: inline-flex;
     text-decoration: none;
@@ -2051,7 +2052,7 @@ float: none;
 }
 .inner__award + .inner__award
 {
-    margin-left: -4px;
+    margin-left: var(--award-gap-open);
 }
 .inner__award:nth-child(2)
 {
@@ -3108,7 +3109,7 @@ float: none;
       gap: 24px;
     }
     .guidefilters {
-      gap: 6px;
+      gap: clamp(5px, 6px + (100vw - 1680px) / 1000, 8px);
       margin-top: 48px;
       margin-bottom: clamp(32px, 2.25vw, 44px);
     }
@@ -3639,7 +3640,7 @@ float: none;
     }
     .crol {
         margin: var(--space-s) 0 0 0;
-        padding: 28px 28px 32px;
+        padding: 28px 32px 32px;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 24px 32px;
     }
@@ -3648,8 +3649,9 @@ float: none;
         border-top: 0;
     }
     .crli__header {
-      margin-bottom: 12px;
-      padding-bottom: 12px;
+      --divider-gap: 12px;
+      margin-bottom: var(--divider-gap);
+      padding-bottom: var(--divider-gap);
       border-bottom: 1px solid var(--color-border-subtle);
     }
     .crli__additional {
@@ -3809,6 +3811,9 @@ float: none;
 }
 @media (min-width: 1500px)
 {
+    .crli__header {
+        --divider-gap: 14px;
+    }
     .inner__detail
     {
         grid-column: 1/5;
@@ -3850,6 +3855,9 @@ float: none;
     }
     .crol {
         gap: 24px 40px;
+    }
+    .crli__header {
+        --divider-gap: 16px;
     }
     .content
     {
@@ -3975,8 +3983,14 @@ float: none;
     {
         grid-column: 1/7;
     }
+    .inner--guide__title {
+        grid-column: 1/5;
+    }
     .crol {
         gap: 32px 52px;
+    }
+    .crli__header {
+        --divider-gap: 18px;
     }
     .content
     {
