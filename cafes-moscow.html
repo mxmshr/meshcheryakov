@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://meshcheryakov.com/cafes-moscow.html">
-    <link rel="stylesheet" href="css/styles.css?v=115">
+    <link rel="stylesheet" href="css/styles.css?v=116">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -42,7 +42,7 @@
         <div class="inner--guide__title">
           <div class="guideh1"><img class="guidelogo" src="img/guide.svg?v=9"><h1>Кофейни поработать</h1></div>
           <div class="guidemeta">
-            <span class="guidelinks"><a class="criteriacut link" data-target="#criteria1">Критерии</a></span>
+            <span class="guidelinks"><button type="button" class="criteriacut link" aria-controls="criteria1" aria-expanded="false">Критерии</button></span>
             <span class="guideseparator" aria-hidden="true"></span>
             <span class="guidelinks"><a class="link" href="https://yandex.ru/maps?bookmarks%5BpublicId%5D=2d866k7i&utm_source=share&utm_campaign=bookmarks">На&nbsp;карте</a></span>
             <span class="guideseparator" aria-hidden="true"></span>
@@ -1008,14 +1008,18 @@
     updateGuideFilters();
   });
 
-  $(".criteriacut, .guidetoggle").click(function () {
-    var $trigger = $(this);
-    var targetSelector = $trigger.data("target");
-    var $target = $(targetSelector);
+  $(".criteriacut").click(function () {
+    var isOpening = this.getAttribute("aria-expanded") !== "true";
+    this.setAttribute("aria-expanded", isOpening);
+    $("#" + this.getAttribute("aria-controls")).stop(true).slideToggle(200);
+  });
+
+  $(".guidetoggle").click(function () {
+    var $target = $($(this).data("target"));
     var isOpening = !$target.is(":visible");
 
     $target.slideToggle(200, function () {
-      if (isOpening && $trigger.hasClass("guidetoggle")) {
+      if (isOpening) {
         $("html, body").animate({
           scrollTop: $target.offset().top - 24
         }, 250);
