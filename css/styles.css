@@ -2537,6 +2537,9 @@ float: none;
 .guideli .about-title {
   display: flex;
 }
+.guideli .about-title a {
+  text-decoration-color: currentColor;
+}
 .guideli .about-title sup {
   display: none;
 }
@@ -3653,6 +3656,12 @@ float: none;
     .guideli .about {
         grid-column: 1 / 4;
         padding-right: 5%;
+    }
+    .guideli .about-title a {
+        text-decoration-color: var(--color-border-muted);
+    }
+    .guideli .about-title a:hover {
+        text-decoration-color: black;
     }
     .guideli .geo {
         grid-column: 4 / -1;
